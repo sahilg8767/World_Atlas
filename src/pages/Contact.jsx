@@ -1,20 +1,25 @@
+import { AnimatedPage } from "../components/UI/AnimatedPage";
+
 export const Contact = () => {
-  const handleFormSubmit = (formData) => {
-    // console.log(formData.entries());
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
     const formInputData = Object.fromEntries(formData.entries());
     console.log(formInputData);
+    alert("Message sent! (Demo mode - check console)");
+    e.target.reset();
   };
 
   return (
-    <section className="section-contact">
+    <AnimatedPage className="section-contact">
       <h2 className="container-title">Contact Us</h2>
 
       <div className="contact-wrapper container">
-        <form action={handleFormSubmit}>
+        <form onSubmit={handleFormSubmit}>
           <input
             type="text"
             className="form-control"
-            placeholder="enter your name"
+            placeholder="Enter your name"
             name="username"
             required
             autoComplete="off"
@@ -23,7 +28,7 @@ export const Contact = () => {
           <input
             type="email"
             className="form-control"
-            placeholder="Enter you email"
+            placeholder="Enter your email"
             name="email"
             required
             autoComplete="off"
@@ -39,10 +44,10 @@ export const Contact = () => {
           ></textarea>
 
           <button type="submit" value="send">
-            Send
+            Send Message
           </button>
         </form>
       </div>
-    </section>
+    </AnimatedPage>
   );
 };
